@@ -106,11 +106,27 @@
     .step span{color:var(--muted);font-size:.94rem}
     .notice{border-left:5px solid var(--gold);background:#fff8e8;border-radius:0 13px 13px 0;padding:16px 18px;color:#654816}
 
-    .hours-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px}
-    .hours-card,.tracking-card{background:#fff;border-radius:20px;border:1px solid var(--line);padding:30px;box-shadow:0 10px 32px rgba(7,26,45,.07)}
+    .hours-wrap{display:grid;gap:28px}
+    .hours-card,.carrier-card,.tracking-card{background:#fff;border-radius:20px;border:1px solid var(--line);padding:30px;box-shadow:0 10px 32px rgba(7,26,45,.07)}
     .hours-list{display:grid;gap:0;margin-top:18px}
-    .hours-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+    .hours-row{display:grid;grid-template-columns:1.1fr .8fr .8fr auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
     .hours-row:last-child{border-bottom:0}
+    .schedule-labels{font-size:.77rem;font-weight:850;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .schedule-day{font-weight:850;color:var(--navy)}
+    .schedule-date{color:var(--muted);font-weight:700}
+    .today-pill{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:850;white-space:nowrap}
+    .carrier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .carrier-card h3{font-size:1.55rem;margin:0 0 5px}
+    .carrier-card>p{margin:0 0 18px;color:var(--muted);font-size:.9rem}
+    .carrier-badge{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:8px 14px;margin-bottom:15px;border-radius:11px;background:#eef4f8;color:var(--navy);font-weight:950;letter-spacing:.03em}
+    .carrier-badge.ups{background:#fff4d2;color:#4b2b00}
+    .carrier-badge.fedex{background:#f2ecfb;color:#4d148c}
+    .carrier-badge.usps{background:#e9f4fb;color:#0068a8}
+    .carrier-row{display:grid;grid-template-columns:1.05fr .78fr .78fr auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+    .carrier-row.usps-row{grid-template-columns:1.05fr 1fr auto}
+    .carrier-row:last-child{border-bottom:0}
+    .pickup-value{white-space:nowrap}
+    .hours-note{color:var(--muted);font-size:.86rem;margin:18px 0 0}
     .tracking-card{background:linear-gradient(145deg,var(--navy),var(--navy-2));color:#fff}
     .tracking-card p{color:#c6d8e5}
     .tracking-form{display:flex;gap:10px;margin-top:22px}
@@ -168,7 +184,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Oakhurst Business Center home">
-
+        <span class="brand-mark">OBC</span>
         <span class="brand-copy">Oakhurst Business Center<small>Local service. Professional results.</small></span>
       </a>
       <button class="menu-btn" id="menuButton" aria-label="Open navigation">Menu</button>
@@ -213,7 +229,7 @@
         </a>
         <a class="quick-card" href="#hours">
           <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <span class="quick-copy"><strong>Store Hours</strong><span>Plan your visit</span></span>
+          <span class="quick-copy"><strong>Hours</strong><span>Store and carrier schedules</span></span>
         </a>
         <a class="quick-card" href="#contact">
           <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
@@ -303,20 +319,43 @@
 
     <section id="hours" style="background:#eaf1f6">
       <div class="container hours-wrap">
-        <div class="hours-card">
-          <span class="eyebrow" style="color:var(--blue)">Plan your visit</span>
-          <h2 style="font-size:2.45rem;margin:0">Store Hours</h2>
-          <div class="hours-list">
-            <div class="hours-row"><strong>Monday</strong><span>9:00 AM – 5:00 PM</span></div>
-            <div class="hours-row"><strong>Tuesday</strong><span>9:00 AM – 5:00 PM</span></div>
-            <div class="hours-row"><strong>Wednesday</strong><span>9:00 AM – 5:00 PM</span></div>
-            <div class="hours-row"><strong>Thursday</strong><span>9:00 AM – 5:00 PM</span></div>
-            <div class="hours-row"><strong>Friday</strong><span>9:00 AM – 5:00 PM</span></div>
-            <div class="hours-row"><strong>Saturday</strong><span>10:00 AM – 2:00 PM</span></div>
-            <div class="hours-row"><strong>Sunday</strong><span>Closed</span></div>
-          </div>
-          <p style="color:var(--muted);font-size:.86rem;margin:18px 0 0">Holiday hours and carrier pickup times may vary. Call before making a time-sensitive trip.</p>
+        <div class="section-head" style="margin-bottom:0">
+          <div><span class="eyebrow" style="color:var(--blue)">Plan your visit</span><h2>Hours</h2></div>
+          <p>View the complete store schedule and daily UPS, FedEx and USPS carrier pickup times.</p>
         </div>
+
+        <div class="hours-card">
+          <h3 style="font-size:1.75rem;margin:0">Store Hours</h3>
+          <div class="hours-list" id="storeHoursSchedule" aria-label="Store hours schedule"></div>
+        </div>
+
+        <div>
+          <h3 style="font-size:2rem;margin:0 0 20px">Carrier Pick-Up Times</h3>
+          <div class="carrier-grid">
+            <article class="carrier-card">
+              <div class="carrier-badge ups">UPS Authorized Shipping Outlet</div>
+              <h3>UPS</h3>
+              <p>Air and Ground pickup schedule.</p>
+              <div id="upsPickupSchedule" aria-label="UPS pickup schedule"></div>
+            </article>
+
+            <article class="carrier-card">
+              <div class="carrier-badge fedex">FedEx Authorized ShipCenter</div>
+              <h3>FedEx</h3>
+              <p>Air and Ground pickup schedule.</p>
+              <div id="fedexPickupSchedule" aria-label="FedEx pickup schedule"></div>
+            </article>
+
+            <article class="carrier-card">
+              <div class="carrier-badge usps">United States Postal Service</div>
+              <h3>USPS</h3>
+              <p>Daily postal pickup schedule.</p>
+              <div id="uspsPickupSchedule" aria-label="USPS pickup schedule"></div>
+            </article>
+          </div>
+          <p class="hours-note">Carrier pickup times and holiday schedules may change. Call ahead before bringing a time-sensitive shipment.</p>
+        </div>
+
         <div class="tracking-card">
           <span class="eyebrow">Package tracking</span>
           <h2 style="font-size:2.45rem;margin:0 0 12px">Check a shipment.</h2>
@@ -366,6 +405,83 @@
     menuButton.addEventListener('click', () => navLinks.classList.toggle('open'));
     navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const scheduleDays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const shortDays = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+    const monthNames = ['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
+
+    function currentWeekMonday(){
+      const now = new Date();
+      const date = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const day = date.getDay();
+      date.setDate(date.getDate() - (day === 0 ? 6 : day - 1));
+      return date;
+    }
+
+    function formatScheduleDate(date){
+      return `${monthNames[date.getMonth()]} ${date.getDate()}`;
+    }
+
+    function isToday(date){
+      const now = new Date();
+      return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+    }
+
+    function weekDates(){
+      const monday = currentWeekMonday();
+      return Array.from({length:7}, (_,index) => {
+        const date = new Date(monday);
+        date.setDate(monday.getDate() + index);
+        return date;
+      });
+    }
+
+    const storeHours = {
+      1:['9:00 AM','5:00 PM'], 2:['9:00 AM','5:00 PM'], 3:['9:00 AM','5:00 PM'],
+      4:['9:00 AM','5:00 PM'], 5:['9:00 AM','5:00 PM'], 6:['10:00 AM','2:00 PM'], 0:['Closed','']
+    };
+    const upsTimes = {
+      1:['2:30 PM','2:30 PM'], 2:['2:30 PM','2:30 PM'], 3:['2:30 PM','2:30 PM'],
+      4:['2:30 PM','2:30 PM'], 5:['2:30 PM','2:30 PM'], 6:['N/A','N/A'], 0:['No Pickup','No Pickup']
+    };
+    const fedexTimes = {
+      1:['11:00 AM','12:00 PM'], 2:['12:00 PM','2:00 PM'], 3:['12:00 PM','2:00 PM'],
+      4:['12:00 PM','2:00 PM'], 5:['12:00 PM','2:00 PM'], 6:['No Pickup','No Pickup'], 0:['No Pickup','No Pickup']
+    };
+    const uspsTimes = {
+      1:'10:00 AM', 2:'10:00 AM', 3:'10:00 AM', 4:'10:00 AM', 5:'10:00 AM', 6:'No Pickup', 0:'No Pickup'
+    };
+
+    function todayBadge(date){
+      return isToday(date) ? '<span class="today-pill">Today</span>' : '<span></span>';
+    }
+
+    function renderSchedules(){
+      const dates = weekDates();
+      const store = document.getElementById('storeHoursSchedule');
+      store.innerHTML = '<div class="hours-row schedule-labels"><span>Day</span><span>Open</span><span>Close</span><span></span></div>' + dates.map(date => {
+        const day = date.getDay();
+        const [open, close] = storeHours[day];
+        return `<div class="hours-row"><span><span class="schedule-day">${shortDays[day]}</span> <span class="schedule-date">${formatScheduleDate(date)}</span></span><span>${open}</span><span>${close}</span>${todayBadge(date)}</div>`;
+      }).join('');
+
+      function renderDual(targetId, values){
+        document.getElementById(targetId).innerHTML = '<div class="carrier-row schedule-labels"><span>Day</span><span>Air</span><span>Ground</span><span></span></div>' + dates.map(date => {
+          const day = date.getDay();
+          const [air, ground] = values[day];
+          return `<div class="carrier-row"><span><span class="schedule-day">${shortDays[day]}</span> <span class="schedule-date">${formatScheduleDate(date)}</span></span><span class="pickup-value">${air}</span><span class="pickup-value">${ground}</span>${todayBadge(date)}</div>`;
+        }).join('');
+      }
+
+      renderDual('upsPickupSchedule', upsTimes);
+      renderDual('fedexPickupSchedule', fedexTimes);
+      document.getElementById('uspsPickupSchedule').innerHTML = '<div class="carrier-row usps-row schedule-labels"><span>Day</span><span>Pickup</span><span></span></div>' + dates.map(date => {
+        const day = date.getDay();
+        return `<div class="carrier-row usps-row"><span><span class="schedule-day">${shortDays[day]}</span> <span class="schedule-date">${formatScheduleDate(date)}</span></span><span class="pickup-value">${uspsTimes[day]}</span>${todayBadge(date)}</div>`;
+      }).join('');
+    }
+
+    renderSchedules();
 
     function trackPackage(carrier){
       const value = document.getElementById('trackingNumber').value.trim();
