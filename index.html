@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Oakhurst Business Center provides shipping, packing, printing, fingerprinting, DMV registration, mailbox rental, notary, passport photos and business services in Oakhurst, California." />
+  <title>Oakhurst Business Center | Shipping, Printing, DMV & Business Services</title>
+  <style>
+    :root {
+      --navy:#071a2d;
+      --navy-2:#0d2945;
+      --blue:#1677c8;
+      --blue-2:#39a4ec;
+      --gold:#f6b43c;
+      --paper:#f4f7fa;
+      --white:#ffffff;
+      --ink:#152231;
+      --muted:#617082;
+      --line:#dbe4ec;
+      --shadow:0 18px 50px rgba(4,23,40,.14);
+      --radius:20px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+    img{display:block;width:100%}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .container{width:min(1180px,calc(100% - 36px));margin:auto}
+
+    .topbar{background:#04101d;color:#d7e5f2;font-size:.93rem}
+    .topbar-inner{min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .topbar-links{display:flex;gap:18px;flex-wrap:wrap}
+    .topbar a:hover{color:#fff}
+
+    .site-header{position:sticky;top:0;z-index:1000;background:rgba(7,26,45,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.11)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+    .brand{display:flex;align-items:center;gap:13px;color:#fff;font-weight:900;letter-spacing:.01em}
+    .brand-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,var(--blue-2),var(--blue));display:grid;place-items:center;box-shadow:0 8px 26px rgba(22,119,200,.35);font-size:1.35rem}
+    .brand-copy{line-height:1.08}
+    .brand-copy small{display:block;color:#9ec7e6;font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+    .nav-links{display:flex;align-items:center;gap:22px;color:#e7f2fa;font-weight:700;font-size:.94rem}
+    .nav-links a:hover{color:#7ec7f8}
+    .nav-cta{padding:11px 17px;border-radius:10px;background:var(--gold);color:#18212c!important;box-shadow:0 8px 24px rgba(246,180,60,.22)}
+    .menu-btn{display:none;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:10px;padding:9px 12px}
+
+    .hero{position:relative;min-height:700px;display:grid;align-items:center;color:#fff;overflow:hidden;background:#071a2d url('hero-home.webp') center/cover no-repeat}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,15,27,.94) 0%,rgba(3,15,27,.78) 45%,rgba(3,15,27,.24) 100%)}
+    .hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--paper))}
+    .hero-content{position:relative;z-index:2;max-width:720px;padding:105px 0 150px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;color:#b9ddf7;margin-bottom:20px}
+    .eyebrow::before{content:"";width:36px;height:3px;border-radius:99px;background:var(--gold)}
+    h1{font-size:clamp(3rem,6vw,5.9rem);line-height:.96;margin:0 0 24px;letter-spacing:-.055em;max-width:900px}
+    .hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:660px;color:#d5e4ef;margin:0 0 32px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;padding:14px 20px;font-weight:850;border:1px solid transparent;transition:.2s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--gold);color:#17202a;box-shadow:0 13px 30px rgba(246,180,60,.26)}
+    .btn-secondary{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.08);color:#fff}
+    .hero-trust{display:flex;flex-wrap:wrap;gap:23px;margin-top:34px;color:#c9dbe7;font-size:.92rem;font-weight:700}
+
+    section{padding:92px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:36px}
+    .section-head h2{font-size:clamp(2.15rem,4vw,3.65rem);letter-spacing:-.045em;line-height:1.02;margin:0}
+    .section-head p{max-width:560px;color:var(--muted);margin:0}
+
+    .quick-actions{position:relative;z-index:4;margin-top:-82px;padding:0}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+    .quick-card{padding:25px 22px;border-right:1px solid var(--line);display:flex;gap:16px;align-items:center;min-height:110px}
+    .quick-card:last-child{border-right:0}
+    .quick-icon{width:52px;height:52px;flex:0 0 52px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:#eaf5fd;color:var(--blue)}
+    .quick-icon svg{width:23px;height:23px;display:block;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .quick-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+    .quick-card strong{display:block;font-size:1rem;line-height:1.2}
+    .quick-card .quick-copy span{display:block;color:var(--muted);font-size:.86rem;line-height:1.35;margin-top:4px}
+
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+    .service-card{background:#fff;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 28px rgba(7,26,45,.07);transition:.25s ease}
+    .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .service-image{aspect-ratio:16/10;object-fit:cover}
+    .service-body{padding:23px;display:flex;flex-direction:column;flex:1}
+    .service-body h3{font-size:1.23rem;margin:0 0 8px;letter-spacing:-.02em}
+    .service-body p{margin:0;color:var(--muted);font-size:.94rem}
+    .service-link{display:inline-flex;margin-top:auto;padding-top:17px;color:var(--blue);font-weight:850;font-size:.9rem}
+
+    .dark-section{background:var(--navy);color:#fff}
+    .dark-section .section-head p{color:#b9cad8}
+    .shipping-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:25px}
+    .feature-panel{min-height:520px;border-radius:22px;position:relative;overflow:hidden;background-position:center;background-size:cover;display:flex;align-items:end}
+    .feature-panel::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(2,12,21,.92))}
+    .feature-content{position:relative;z-index:2;padding:34px}
+    .feature-content h3{font-size:2.1rem;margin:0 0 10px}
+    .feature-content p{margin:0;color:#d0dde7;max-width:600px}
+    .shipping-stack{display:grid;gap:25px}
+    .small-feature{min-height:247px}
+    .small-feature .feature-content{padding:25px}
+    .small-feature .feature-content h3{font-size:1.5rem}
+
+    .amazon{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+    .amazon-image{border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+    .steps{display:grid;gap:15px;margin:27px 0}
+    .step{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start}
+    .step-number{height:42px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+    .step strong{display:block;margin-bottom:2px}
+    .step span{color:var(--muted);font-size:.94rem}
+    .notice{border-left:5px solid var(--gold);background:#fff8e8;border-radius:0 13px 13px 0;padding:16px 18px;color:#654816}
+
+    .hours-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px}
+    .hours-card,.tracking-card{background:#fff;border-radius:20px;border:1px solid var(--line);padding:30px;box-shadow:0 10px 32px rgba(7,26,45,.07)}
+    .hours-list{display:grid;gap:0;margin-top:18px}
+    .hours-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+    .hours-row:last-child{border-bottom:0}
+    .tracking-card{background:linear-gradient(145deg,var(--navy),var(--navy-2));color:#fff}
+    .tracking-card p{color:#c6d8e5}
+    .tracking-form{display:flex;gap:10px;margin-top:22px}
+    .tracking-form input{min-width:0;flex:1;border:0;border-radius:10px;padding:14px 15px}
+    .tracking-form button{border:0;border-radius:10px;padding:14px 18px;background:var(--gold);font-weight:900;cursor:pointer}
+
+    .contact-section{padding-bottom:0;background:#fff}
+    .contact-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:0;border-top:1px solid var(--line)}
+    .contact-panel{padding:58px max(28px,calc((100vw - 1180px)/2));padding-right:48px;background:#eef4f8}
+    .contact-panel h2{font-size:2.5rem;line-height:1.05;margin:0 0 18px;letter-spacing:-.04em}
+    .contact-item{margin:19px 0}
+    .contact-item strong{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+    .socials{display:flex;gap:11px;margin-top:24px}
+    .social{width:45px;height:45px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+    .map{min-height:530px}
+    .map iframe{width:100%;height:100%;border:0;display:block}
+
+    footer{background:#04101d;color:#a9bdcc;padding:28px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer-inner strong{color:#fff}
+
+    @media(max-width:980px){
+      .nav-links{position:fixed;top:119px;left:18px;right:18px;background:#071a2d;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;display:none;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow)}
+      .nav-links.open{display:flex}.menu-btn{display:block}
+      .quick-grid{grid-template-columns:1fr 1fr}.quick-card:nth-child(2){border-right:0}.quick-card:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .services-grid{grid-template-columns:1fr 1fr}
+      .shipping-grid,.amazon,.hours-wrap,.contact-grid{grid-template-columns:1fr}
+      .map{min-height:430px}.contact-panel{padding:55px 28px}
+    }
+    @media(max-width:650px){
+      .topbar-inner{padding:8px 0;align-items:flex-start}.topbar-links{gap:8px 14px}
+      .hero{min-height:660px;background-position:62% center}.hero-content{padding-top:85px}
+      h1{font-size:3.2rem}
+      section{padding:70px 0}
+      .quick-grid,.services-grid{grid-template-columns:1fr}
+      .quick-card{border-right:0!important;border-bottom:1px solid var(--line)!important}.quick-card:last-child{border-bottom:0!important}
+      .section-head{display:block}.section-head p{margin-top:14px}
+      .shipping-grid{display:block}.feature-panel{min-height:430px;margin-bottom:22px}.small-feature{min-height:300px}
+      .tracking-form{flex-direction:column}
+      .brand-copy{font-size:.91rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-links">
+        <a href="tel:+15596832388">☎ 559.683.2388</a>
+        <a href="mailto:contact@oakhurstbc.com">✉ contact@oakhurstbc.com</a>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=40761+Highway+41+Ste+5+Oakhurst+CA+93644" target="_blank" rel="noopener">40761 Highway 41, Ste 5 · Oakhurst, CA</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Oakhurst Business Center home">
+
+        <span class="brand-copy">Oakhurst Business Center<small>Local service. Professional results.</small></span>
+      </a>
+      <button class="menu-btn" id="menuButton" aria-label="Open navigation">Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#shipping">Shipping</a>
+        <a href="#amazon">Amazon Returns</a>
+        <a href="#hours">Hours</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://swipesimple.com/links/lnk_5caf4cdd" target="_blank" rel="noopener">Pay Online</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <span class="eyebrow">Oakhurst's local business-services hub</span>
+        <h1>One stop.<br />Dozens of solutions.</h1>
+        <p>Shipping, packing, DMV registration, fingerprinting, printing, private mailboxes, notary services and more—handled locally by a team that knows the mountain community.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">Explore Services</a>
+          <a class="btn btn-secondary" href="tel:+15596832388">Call 559.683.2388</a>
+        </div>
+        <div class="hero-trust">
+          <span>✓ UPS, FedEx & USPS drop-off</span>
+          <span>✓ Locally owned</span>
+          <span>✓ Monday–Saturday service</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions">
+      <div class="container quick-grid">
+        <a class="quick-card" href="tel:+15596832388">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="quick-copy"><strong>Call Us</strong><span>Speak with our local team</span></span>
+        </a>
+        <a class="quick-card" href="mailto:contact@oakhurstbc.com">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span class="quick-copy"><strong>Email Us</strong><span>Questions, files and quotes</span></span>
+        </a>
+        <a class="quick-card" href="#hours">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="quick-copy"><strong>Store Hours</strong><span>Plan your visit</span></span>
+        </a>
+        <a class="quick-card" href="#contact">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span class="quick-copy"><strong>Directions</strong><span>Find us on Highway 41</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow" style="color:var(--blue)">Everything in one place</span><h2>Services built around your day.</h2></div>
+          <p>From essential personal paperwork to business printing and secure document services, Oakhurst Business Center brings hard-to-find services together under one roof.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card"><img class="service-image" src="hero-vehicle-registration.webp" onerror="this.onerror=null;this.src='hero-dmv-services.webp';" alt="California vehicle registration services" /><div class="service-body"><h3>Vehicle Registration</h3><p>Complete many common California DMV transactions locally, including registration renewals, replacement plates and tags, release-of-liability filings and other eligible registration services. When the transaction is completed in-store, available registration cards and tags can be handed to you without the long drive to a DMV office.</p><a class="service-link" href="tel:+15596832388">Call for details →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-vehicle-title.webp" alt="Vehicle title paperwork" /><div class="service-body"><h3>Vehicle Title Services</h3><p>Get local assistance with California title transfers, many out-of-state transfers and related vehicle documentation. After all requirements are satisfied, the team can provide an updated registration card and applicable tags, while the new title is mailed by the state. VIN verification is also available on-site and, in some cases, in the field.</p><a class="service-link" href="tel:+15596832388">Ask about eligibility →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-fingerprinting.webp" alt="Digital fingerprinting service" /><div class="service-body"><h3>Digital Fingerprinting</h3><p>Modern digital fingerprinting provides a faster and more efficient alternative to traditional ink-on-paper cards. Electronic fingerprints can be transmitted and shared with authorized agencies when required for employment, professional licensing, certifications, volunteer positions and qualifying background checks.</p><a class="service-link" href="tel:+15596832388">Request information →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-notary.webp" alt="Notary public signing documents" /><div class="service-body"><h3>Notary Public</h3><p>Convenient on-site notary service is available Monday through Saturday for eligible documents. The notary team can assist with contracts, legal and real-estate documents, school permission slips, medical releases, vehicle title paperwork, powers of attorney and other documents requiring an impartial witnessed signature.</p><a class="service-link" href="tel:+15596832388">Check availability →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-passport-photos.webp" alt="Passport photo service" /><div class="service-body"><h3>Passport Photos</h3><p>Receive quality identification and passport photos in minutes using a digital camera designed for passport photography. Photos are prepared to meet standard passport requirements, giving local travelers a convenient option without having to leave the Oakhurst area.</p><a class="service-link" href="tel:+15596832388">Call before visiting →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-mailboxes.webp" alt="Private mailbox rentals" /><div class="service-body"><h3>Private Mailbox Rental</h3><p>Protect personal mail and packages with a secure private mailbox and a professional street address. Mailbox service helps reduce porch theft and missed signature deliveries, supports customers who travel, and gives home-based businesses an address that presents a more professional image.</p><a class="service-link" href="tel:+15596832388">Ask about rentals →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-package-receiving.webp" alt="Secure package receiving" /><div class="service-body"><h3>Package Receiving</h3><p>Never miss an important delivery because you were away from home. Oakhurst Business Center can receive letters and packages from UPS, FedEx, DHL and USPS on your behalf, helping protect deliveries from weather, missed signatures and package theft until you can pick them up safely.</p><a class="service-link" href="tel:+15596832388">Ask how it works →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-print-document.webp" onerror="this.onerror=null;this.src='hero-printing.webp';" alt="Print and document services" /><div class="service-body"><h3>Print & Document Services</h3><p>From one black-and-white page to large sets of color copies, the center provides self-service and full-service printing with personal assistance. Available options include letter, legal and ledger sizes, specialty papers, collating, binding, laminating, document design and editing, print-on-demand and other finishing services.</p><a class="service-link" href="mailto:contact@oakhurstbc.com">Email your project →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-copy-print.webp" alt="Copy, scan and large-format plan printing" /><div class="service-body"><h3>Building Plans & Large Format</h3><p>Copy, scan and print building plans up to 36 inches wide in color or black and white using specialized large-format equipment. Additional products available through printing partners include posters, signs, vinyl and fabric banners, event backdrops, trade-show graphics and oversized photos on paper, vinyl or canvas.</p><a class="service-link" href="mailto:contact@oakhurstbc.com">Request a quote →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-document-scanning.webp" alt="Document scanning service" /><div class="service-body"><h3>Document Scanning</h3><p>Turn paper files into organized, searchable digital documents that can be saved to a flash drive or other suitable media. Professional scanning makes important records easier to find, store and share, while helping reduce paper costs, reclaim office space and preserve photographs and memories.</p><a class="service-link" href="tel:+15596832388">Discuss your project →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-shreading.webp" alt="Secure document shredding" /><div class="service-body"><h3>Document Shredding</h3><p>Safely destroy sensitive personal and business records with affordable industrial-grade shredding. Whether documents are delivered by the pound or in larger quantities, secure destruction helps reduce the risk of identity theft and ensures confidential paperwork is rendered unreadable.</p><a class="service-link" href="tel:+15596832388">Ask about shredding →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-fax-service.webp" alt="Fax service" /><div class="service-body"><h3>Fax Services</h3><p>Send and receive local, domestic long-distance and international faxes using dependable high-speed equipment. Incoming fax service is also available; senders should include the recipient’s name and local phone number or email so the store can notify the correct customer when the document arrives.</p><a class="service-link" href="tel:+15596832388">Call for pricing →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-computer-rental.webp" alt="Computer and internet rental" /><div class="service-body"><h3>Computer & Internet Rental</h3><p>Use a fast in-store computer and internet connection to read email, create or edit documents, update a résumé, design flyers or business cards, shop online and complete other important tasks. Finished work can also be printed in black and white or color and professionally collated, folded, stapled, bound or laminated.</p><a class="service-link" href="tel:+15596832388">Check availability →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-office-supplies.webp" alt="Office supplies" /><div class="service-body"><h3>Office Supplies</h3><p>Pick up everyday essentials such as copy paper, staples, paper clips, pens, markers and other useful office items while handling your shipping, printing or mailbox needs. The selection is designed to save local residents and businesses an additional trip to a large office-supply store.</p><a class="service-link" href="#contact">Visit the store →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-custom-boxes.webp" alt="Professional packing service" /><div class="service-body"><h3>Professional Packing</h3><p>Certified retail packing specialists can professionally prepare fragile, valuable, large and awkward items for shipment. With more than 20 box sizes, specialty cartons, bubble wrap, packing peanuts, tape and other protective materials on hand, the team can pack items carefully and even create a custom box when necessary.</p><a class="service-link" href="tel:+15596832388">Get packing help →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-packing-supplies.webp" alt="Packing materials and moving supplies" /><div class="service-body"><h3>Packing & Moving Supplies</h3><p>Choose from single-wall and double-wall boxes, specialty cartons, packing peanuts, bubble wrap, heavy-duty tape, tape guns, mailing tubes, padded envelopes and media mailers. Staff can help select an appropriately sized box to reduce wasted space and unnecessary dimensional-weight shipping charges.</p><a class="service-link" href="#contact">Shop supplies →</a></div></article>
+
+          <article class="service-card"><img class="service-image" src="hero-packing.webp" alt="Custom-made shipping boxes" /><div class="service-body"><h3>Custom Boxes</h3><p>When a standard carton will not fit, the team can create a custom box for unusually shaped, oversized or delicate items. Custom packaging can provide better protection, reduce empty space and make difficult items such as artwork, equipment, long objects and specialty pieces safer to transport.</p><a class="service-link" href="tel:+15596832388">Request a custom box →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="shipping">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Pack. Ship. Track.</span><h2>Shipping made easier.</h2></div>
+          <p>Authorized package drop-off and shipping support for UPS, FedEx and USPS, plus packing and package-receiving services.</p>
+        </div>
+        <div class="shipping-grid">
+          <article class="feature-panel" style="background-image:url('hero-ups.webp')"><div class="feature-content"><h3>UPS Shipping & Drop-Off</h3><p>Bring a labeled package or let the team help you prepare your shipment properly.</p></div></article>
+          <div class="shipping-stack">
+            <article class="feature-panel small-feature" style="background-image:url('hero-fedex.webp')"><div class="feature-content"><h3>FedEx Services</h3><p>Convenient FedEx shipping and drop-off support.</p></div></article>
+            <article class="feature-panel small-feature" style="background-image:url('hero-usps.webp')"><div class="feature-content"><h3>USPS Services</h3><p>Mailing and package drop-off assistance through USPS.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="amazon">
+      <div class="container amazon">
+        <div class="amazon-image"><img src="hero-amazon-returns.webp" alt="Amazon return service" /></div>
+        <div>
+          <span class="eyebrow" style="color:var(--blue)">Amazon return help</span>
+          <h2 style="font-size:clamp(2.4rem,4vw,4rem);line-height:1.02;letter-spacing:-.045em;margin:0">Choose the right return option before you arrive.</h2>
+          <div class="steps">
+            <div class="step"><span class="step-number">1</span><span><strong>Start the return in Amazon</strong><span>Select the item and follow Amazon's return prompts.</span></span></div>
+            <div class="step"><span class="step-number">2</span><span><strong>Select “UPS Drop Off”</strong><span>Choose the standard UPS drop-off option so you receive a printable label.</span></span></div>
+            <div class="step"><span class="step-number">3</span><span><strong>Print or email the label</strong><span>Print it at home or contact the store about document-printing assistance.</span></span></div>
+            <div class="step"><span class="step-number">4</span><span><strong>Bring the sealed package in</strong><span>Remove or cover old labels and make sure the return is properly packed.</span></span></div>
+          </div>
+          <div class="notice"><strong>Important:</strong> “No printer? Print at The UPS Store” QR codes are generally intended for participating UPS Store locations. Choose <strong>UPS Drop Off</strong> when bringing a return here.</div>
+          <a class="btn btn-primary" style="margin-top:24px" href="tel:+15596832388">Call With Return Questions</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" style="background:#eaf1f6">
+      <div class="container hours-wrap">
+        <div class="hours-card">
+          <span class="eyebrow" style="color:var(--blue)">Plan your visit</span>
+          <h2 style="font-size:2.45rem;margin:0">Store Hours</h2>
+          <div class="hours-list">
+            <div class="hours-row"><strong>Monday</strong><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><strong>Tuesday</strong><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><strong>Wednesday</strong><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><strong>Thursday</strong><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><strong>Friday</strong><span>9:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><strong>Saturday</strong><span>10:00 AM – 2:00 PM</span></div>
+            <div class="hours-row"><strong>Sunday</strong><span>Closed</span></div>
+          </div>
+          <p style="color:var(--muted);font-size:.86rem;margin:18px 0 0">Holiday hours and carrier pickup times may vary. Call before making a time-sensitive trip.</p>
+        </div>
+        <div class="tracking-card">
+          <span class="eyebrow">Package tracking</span>
+          <h2 style="font-size:2.45rem;margin:0 0 12px">Check a shipment.</h2>
+          <p>Enter a tracking number and choose the appropriate carrier. The buttons open the official tracking page in a new tab.</p>
+          <div class="tracking-form">
+            <input id="trackingNumber" type="text" placeholder="Enter tracking number" aria-label="Tracking number" />
+            <button type="button" onclick="trackPackage('ups')">UPS</button>
+            <button type="button" onclick="trackPackage('fedex')">FedEx</button>
+            <button type="button" onclick="trackPackage('usps')">USPS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-grid">
+        <div class="contact-panel">
+          <span class="eyebrow" style="color:var(--blue)">Visit Oakhurst Business Center</span>
+          <h2>Local help is closer than you think.</h2>
+          <p style="color:var(--muted)">Located on Highway 41 in Oakhurst, serving local residents, businesses and visitors throughout the surrounding mountain communities.</p>
+          <div class="contact-item"><strong>Address</strong><a href="https://www.google.com/maps/search/?api=1&query=40761+Highway+41+Ste+5+Oakhurst+CA+93644" target="_blank" rel="noopener">40761 Highway 41, Ste 5<br />Oakhurst, CA 93644</a></div>
+          <div class="contact-item"><strong>Phone</strong><a href="tel:+15596832388">559.683.2388</a></div>
+          <div class="contact-item"><strong>Fax</strong><span>559.683.2384</span></div>
+          <div class="contact-item"><strong>Email</strong><a href="mailto:contact@oakhurstbc.com">contact@oakhurstbc.com</a></div>
+          <div class="socials">
+            <a class="social" href="https://www.facebook.com/sierraglobaltech/" target="_blank" rel="noopener" aria-label="Oakhurst Business Center on Facebook">f</a>
+            <a class="social" href="https://x.com/tech_sierra" target="_blank" rel="noopener" aria-label="Oakhurst Business Center on X">𝕏</a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="Google map showing Oakhurst Business Center" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=40761%20Highway%2041%20Ste%205%2C%20Oakhurst%2C%20CA%2093644&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Oakhurst Business Center</strong> · 40761 Highway 41, Ste 5 · Oakhurst, CA 93644</span>
+      <span>© <span id="year"></span> Oakhurst Business Center</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function trackPackage(carrier){
+      const value = document.getElementById('trackingNumber').value.trim();
+      if(!value){ alert('Enter a tracking number first.'); return; }
+      const encoded = encodeURIComponent(value);
+      const urls = {
+        ups:`https://www.ups.com/track?loc=en_US&tracknum=${encoded}`,
+        fedex:`https://www.fedex.com/fedextrack/?trknbr=${encoded}`,
+        usps:`https://tools.usps.com/go/TrackConfirmAction?tLabels=${encoded}`
+      };
+      window.open(urls[carrier], '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
